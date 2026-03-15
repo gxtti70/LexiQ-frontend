@@ -1,1 +1,97 @@
-<p>uploader works!</p>
+<div
+  class="w-full max-w-xl mx-auto bg-slate-900/60 border border-slate-700/60 rounded-2xl p-6 shadow-lg backdrop-blur"
+>
+  <h2 class="text-lg font-semibold text-slate-100 mb-3">
+    Documento fuente
+  </h2>
+  <p class="text-sm text-slate-400 mb-4">
+    Sube un PDF que quieras consultar con LexiQ.
+  </p>
+
+  <div
+    class="relative flex flex-col items-center justify-center w-full border-2 border-dashed rounded-xl px-6 py-10 transition
+      cursor-pointer
+      bg-slate-900/60
+      shadow-inner
+      border-slate-600/70
+      hover:border-indigo-400/80 hover:bg-slate-900
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+    [class.border-indigo-400]="isDragging()"
+    [class.bg-slate-900]="isDragging()"
+    (dragover)="onDragOver($event)"
+    (dragleave)="onDragLeave($event)"
+    (drop)="onDrop($event)"
+  >
+    <input
+      type="file"
+      accept="application/pdf"
+      class="absolute inset-0 opacity-0 cursor-pointer"
+      (change)="onFileInputChange($event)"
+    />
+
+    <div
+      class="flex flex-col items-center text-center pointer-events-none"
+    >
+      <div
+        class="flex h-12 w-12 items-center justify-center rounded-full bg-slate-800/80 mb-3"
+      >
+        <span class="text-indigo-400 text-xl">⤓</span>
+      </div>
+      <p class="text-sm text-slate-100 font-medium mb-1">
+        Arrastra tu PDF aquí
+      </p>
+      <p class="text-xs text-slate-400">
+        o haz clic para seleccionarlo desde tu dispositivo
+      </p>
+
+      <p
+        *ngIf="selectedFile() as file"
+        class="mt-4 text-xs text-indigo-300 truncate max-w-full"
+      >
+        Archivo seleccionado:
+        <span class="font-medium">{{ file.name }}</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="mt-5 flex items-center justify-between gap-3">
+    <button
+      type="button"
+      class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-sm font-medium
+        bg-indigo-500 text-white shadow-lg shadow-indigo-500/30
+        hover:bg-indigo-400
+        disabled:bg-slate-700 disabled:text-slate-400 disabled:shadow-none
+        transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+      [disabled]="!canUpload()"
+      (click)="upload()"
+    >
+      <span *ngIf="!isUploading()">Subir y procesar PDF</span>
+      <span *ngIf="isUploading()" class="flex items-center gap-2">
+        <span
+          class="inline-block h-3 w-3 rounded-full border-2 border-t-transparent border-white animate-spin"
+        ></span>
+        Subiendo...
+      </span>
+    </button>
+
+    <div class="flex-1 text-right text-xs text-slate-500">
+      Solo PDFs. El procesamiento puede tardar unos segundos.
+    </div>
+  </div>
+
+  <div class="mt-4 space-y-2">
+    <div
+      *ngIf="successMessage()"
+      class="text-xs px-3 py-2 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/30"
+    >
+      {{ successMessage() }}
+    </div>
+
+    <div
+      *ngIf="errorMessage()"
+      class="text-xs px-3 py-2 rounded-lg bg-rose-500/10 text-rose-300 border border-rose-500/30"
+    >
+      {{ errorMessage() }}
+    </div>
+  </div>
+</div>
